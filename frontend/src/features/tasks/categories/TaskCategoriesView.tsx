@@ -3,18 +3,19 @@ import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MainBackground from "@/components/MainBackground";
-import currentUser from "@/lib/mock/currentUser.json";
 import TaskPageHeader from "../components/TaskPageHeader";
 import { useTaskStore } from "../store/TaskStoreProvider";
+import { useGoalStore } from "@/features/goals/store/GoalStoreProvider";
 
 export default function TaskCategoriesView() {
   const params = useLocalSearchParams<{ kind?: string }>();
   const store = useTaskStore();
+  const goalStore = useGoalStore();
   const [active, setActive] = useState<"tasks" | "goals">(() => params.kind === "goals" ? "goals" : "tasks");
   const [name, setName] = useState("");
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState("");
-  const categories = active === "tasks" ? store.categories : currentUser.goal_categories;
+  const categories = active === "tasks" ? store.categories : goalStore.categories;
 
   function saveCategory() {
     const value = editingName.trim();

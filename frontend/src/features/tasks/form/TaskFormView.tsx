@@ -14,7 +14,7 @@ const statusOptions: { key: TaskStatus; label: string }[] = [
 ];
 const priorities: TaskPriority[] = ["low", "medium", "high"];
 const repeats = ["Once", "Daily", "Weekly", "Monthly", "Custom"];
-type SubtaskDraft = { key: string; title: string; taskId?: number };
+type SubtaskDraft = { key: string; title: string; taskId?: string };
 
 function initialDate(taskDeadline: string | null | undefined) {
   return taskDeadline ? formatTaskDateTime(taskDeadline).split(",")[0] : "16/12/2026";

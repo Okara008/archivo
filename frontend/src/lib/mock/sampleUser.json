@@ -1,0 +1,962 @@
+{
+  "user": {
+    "id": 1001,
+    "full_name": "David Okafor",
+    "username": "david_okafor",
+    "email": "david.okafor@example.com",
+    "created_at": "2026-09-02T09:15:00+01:00"
+  },
+  "user_settings": {
+    "user_id": 1001,
+    "quiet_start": null,
+    "quiet_end": null,
+    "notify_tasks": true,
+    "notify_goals": true,
+    "notify_milestones": true,
+    "notify_events": true,
+    "task_remind_mins": 60,
+    "goal_remind_mins": 1440,
+    "milestone_remind_mins": 1440,
+    "event_remind_mins": 30,
+    "habit_remind_time": "08:00:00"
+  },
+  "goal_categories": [
+    {
+      "id": 201,
+      "user_id": 1001,
+      "name": "Education"
+    },
+    {
+      "id": 202,
+      "user_id": 1001,
+      "name": "Career"
+    }
+  ],
+  "task_categories": [
+    {
+      "id": 301,
+      "user_id": 1001,
+      "name": "School"
+    },
+    {
+      "id": 302,
+      "user_id": 1001,
+      "name": "Home"
+    },
+    {
+      "id": 303,
+      "user_id": 1001,
+      "name": "Personal"
+    }
+  ],
+  "goals": [
+    {
+      "id": 401,
+      "user_id": 1001,
+      "category_id": 201,
+      "title": "Complete this semester with distinction",
+      "description": "Stay consistent with coursework and finish the semester strongly.",
+      "term": "short",
+      "priority": "high",
+      "deadline_at": "2027-01-15T23:59:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-10-01T08:00:00+01:00"
+    },
+    {
+      "id": 402,
+      "user_id": 1001,
+      "category_id": 202,
+      "title": "Build a successful career",
+      "description": "Develop a strong portfolio and prepare for a full-time role.",
+      "term": "long",
+      "priority": "high",
+      "deadline_at": "2027-12-31T23:59:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-09-10T10:00:00+01:00"
+    },
+    {
+      "id": 403,
+      "user_id": 1001,
+      "category_id": null,
+      "title": "Declutter the apartment",
+      "description": null,
+      "term": "short",
+      "priority": "low",
+      "deadline_at": null,
+      "completed_at": "2026-12-05T12:00:00+01:00",
+      "archived_at": "2026-12-06T09:00:00+01:00",
+      "created_at": "2026-11-01T08:00:00+01:00"
+    }
+  ],
+  "milestones": [
+    {
+      "id": 501,
+      "goal_id": 401,
+      "title": "Finish coursework",
+      "deadline_at": "2026-11-30T23:59:00+01:00",
+      "completed_at": "2026-11-28T18:10:00+01:00"
+    },
+    {
+      "id": 502,
+      "goal_id": 401,
+      "title": "Submit research proposal",
+      "deadline_at": "2026-12-16T12:00:00+01:00",
+      "completed_at": "2026-12-16T12:15:00+01:00"
+    },
+    {
+      "id": 503,
+      "goal_id": 401,
+      "title": "Complete semester exams",
+      "deadline_at": "2027-01-10T16:00:00+01:00",
+      "completed_at": "2026-12-12T14:30:00+01:00"
+    },
+    {
+      "id": 504,
+      "goal_id": 401,
+      "title": "Maintain weekly study plan",
+      "deadline_at": "2027-01-14T20:00:00+01:00",
+      "completed_at": null
+    },
+    {
+      "id": 505,
+      "goal_id": 402,
+      "title": "Create a portfolio",
+      "deadline_at": "2027-03-31T18:00:00+01:00",
+      "completed_at": "2026-12-08T17:00:00+01:00"
+    },
+    {
+      "id": 506,
+      "goal_id": 402,
+      "title": "Complete a career certificate",
+      "deadline_at": "2027-04-30T18:00:00+01:00",
+      "completed_at": "2026-12-11T16:00:00+01:00"
+    },
+    {
+      "id": 507,
+      "goal_id": 402,
+      "title": "Prepare a CV",
+      "deadline_at": "2027-05-15T18:00:00+01:00",
+      "completed_at": null
+    },
+    {
+      "id": 508,
+      "goal_id": 402,
+      "title": "Attend networking events",
+      "deadline_at": "2027-08-31T18:00:00+01:00",
+      "completed_at": null
+    },
+    {
+      "id": 509,
+      "goal_id": 402,
+      "title": "Complete interview preparation",
+      "deadline_at": "2027-11-30T18:00:00+01:00",
+      "completed_at": null
+    }
+  ],
+  "task_recurrences": [
+    {
+      "id": 1201,
+      "user_id": 1001,
+      "unit": "week",
+      "interval_count": 1,
+      "days_of_week": [
+        "tue"
+      ],
+      "starts_at": "2026-12-01T17:00:00+01:00",
+      "next_at": "2026-12-22T17:00:00+01:00",
+      "stopped_at": null
+    },
+    {
+      "id": 1203,
+      "user_id": 1001,
+      "unit": "month",
+      "interval_count": 1,
+      "days_of_week": null,
+      "starts_at": "2026-10-01T09:00:00+01:00",
+      "next_at": "2026-11-01T09:00:00+01:00",
+      "stopped_at": "2026-11-05T09:00:00+01:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 601,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 502,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Study for exam",
+      "description": "Review the main topics for the semester exam.",
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": "2026-12-16T14:00:00+01:00",
+      "completed_at": "2026-12-16T14:00:00+01:00",
+      "archived_at": null,
+      "created_at": "2026-12-12T09:00:00+01:00"
+    },
+    {
+      "id": 602,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 504,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Finish project report",
+      "description": "Write up the findings and submit to the course portal.",
+      "priority": "high",
+      "status": "in_progress",
+      "deadline_at": "2026-12-16T18:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-15T10:30:00+01:00"
+    },
+    {
+      "id": 603,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 504,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Pay library fine",
+      "description": "Pay the outstanding library fine.",
+      "priority": "high",
+      "status": "todo",
+      "deadline_at": "2026-12-15T12:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-15T11:00:00+01:00"
+    },
+    {
+      "id": 604,
+      "user_id": 1001,
+      "category_id": 302,
+      "parent_task_id": null,
+      "goal_id": 402,
+      "milestone_id": 507,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Buy groceries",
+      "description": "Pick up groceries for the week.",
+      "priority": "low",
+      "status": "todo",
+      "deadline_at": "2026-12-17T10:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-16T08:30:00+01:00"
+    },
+    {
+      "id": 605,
+      "user_id": 1001,
+      "category_id": 303,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 503,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Read a chapter",
+      "description": "Read one chapter of the current book.",
+      "priority": "medium",
+      "status": "todo",
+      "deadline_at": "2026-12-17T20:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-16T08:45:00+01:00"
+    },
+    {
+      "id": 606,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 501,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Organize course materials",
+      "description": "Sort notes and references for the semester.",
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": "2026-12-10T17:00:00+01:00",
+      "completed_at": "2026-12-10T16:20:00+01:00",
+      "archived_at": "2026-12-11T09:00:00+01:00",
+      "created_at": "2026-12-10T08:00:00+01:00"
+    },
+    {
+      "id": 607,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 501,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Complete reading notes",
+      "description": "Summarize the assigned reading.",
+      "priority": "low",
+      "status": "completed",
+      "deadline_at": "2026-12-11T17:00:00+01:00",
+      "completed_at": "2026-12-11T16:10:00+01:00",
+      "archived_at": "2026-12-12T09:00:00+01:00",
+      "created_at": "2026-12-11T08:00:00+01:00"
+    },
+    {
+      "id": 608,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 503,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Review exam topics",
+      "description": "Make a checklist of topics for the semester exams.",
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": "2026-12-12T17:00:00+01:00",
+      "completed_at": "2026-12-12T14:30:00+01:00",
+      "archived_at": "2026-12-13T09:00:00+01:00",
+      "created_at": "2026-12-12T08:00:00+01:00"
+    },
+    {
+      "id": 609,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 402,
+      "milestone_id": 506,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Research certificate options",
+      "description": "Compare suitable professional certificates.",
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": "2026-12-13T17:00:00+01:00",
+      "completed_at": "2026-12-13T15:45:00+01:00",
+      "archived_at": "2026-12-14T09:00:00+01:00",
+      "created_at": "2026-12-13T08:00:00+01:00"
+    },
+    {
+      "id": 610,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": 401,
+      "milestone_id": 501,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Plan study sessions",
+      "description": "Set study blocks for the coming week.",
+      "priority": "low",
+      "status": "completed",
+      "deadline_at": "2026-12-14T17:00:00+01:00",
+      "completed_at": "2026-12-14T16:30:00+01:00",
+      "archived_at": "2026-12-15T09:00:00+01:00",
+      "created_at": "2026-12-14T08:00:00+01:00"
+    },
+    {
+      "id": 611,
+      "user_id": 1001,
+      "category_id": 303,
+      "parent_task_id": null,
+      "goal_id": 402,
+      "milestone_id": 505,
+      "recurrence_id": 1201,
+      "occurrence_at": "2026-12-15T17:00:00+01:00",
+      "title": "Update portfolio outline",
+      "description": "Add the latest project to the portfolio outline.",
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": "2026-12-15T17:00:00+01:00",
+      "completed_at": "2026-12-15T16:00:00+01:00",
+      "archived_at": "2026-12-16T09:00:00+01:00",
+      "created_at": "2026-12-15T08:00:00+01:00"
+    },
+    {
+      "id": 612,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": null,
+      "milestone_id": null,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Old timetable",
+      "description": "Previous semester timetable.",
+      "priority": "low",
+      "status": "todo",
+      "deadline_at": null,
+      "completed_at": null,
+      "archived_at": "2026-12-10T09:00:00+01:00",
+      "created_at": "2026-11-20T09:00:00+01:00"
+    },
+    {
+      "id": 613,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": null,
+      "goal_id": null,
+      "milestone_id": null,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Draft notes",
+      "description": "Early notes for the project.",
+      "priority": "medium",
+      "status": "todo",
+      "deadline_at": null,
+      "completed_at": null,
+      "archived_at": "2026-12-08T09:00:00+01:00",
+      "created_at": "2026-11-25T09:00:00+01:00"
+    },
+    {
+      "id": 614,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": 602,
+      "goal_id": 401,
+      "milestone_id": 504,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Draft content",
+      "description": null,
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": null,
+      "completed_at": "2026-12-15T15:00:00+01:00",
+      "archived_at": null,
+      "created_at": "2026-12-14T09:00:00+01:00"
+    },
+    {
+      "id": 615,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": 602,
+      "goal_id": 401,
+      "milestone_id": 504,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Review for errors",
+      "description": null,
+      "priority": "medium",
+      "status": "completed",
+      "deadline_at": null,
+      "completed_at": "2026-12-16T10:00:00+01:00",
+      "archived_at": null,
+      "created_at": "2026-12-15T09:00:00+01:00"
+    },
+    {
+      "id": 616,
+      "user_id": 1001,
+      "category_id": 301,
+      "parent_task_id": 602,
+      "goal_id": 401,
+      "milestone_id": 504,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Submit report",
+      "description": null,
+      "priority": "medium",
+      "status": "todo",
+      "deadline_at": null,
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-16T10:30:00+01:00"
+    },
+    {
+      "id": 617,
+      "user_id": 1001,
+      "category_id": 302,
+      "parent_task_id": null,
+      "goal_id": null,
+      "milestone_id": null,
+      "recurrence_id": null,
+      "occurrence_at": null,
+      "title": "Renew road safety sticker",
+      "description": "Overdue \u2014 for testing overdue notifications.",
+      "priority": "high",
+      "status": "todo",
+      "deadline_at": "2026-12-20T09:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-10T09:00:00+01:00"
+    },
+    {
+      "id": 618,
+      "user_id": 1001,
+      "category_id": 303,
+      "parent_task_id": null,
+      "goal_id": null,
+      "milestone_id": null,
+      "recurrence_id": null,
+      "title": "Call the dentist",
+      "description": "Overdue, low priority.",
+      "priority": "low",
+      "status": "in_progress",
+      "deadline_at": "2026-12-22T10:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-18T09:00:00+01:00",
+      "occurrence_at": null
+    },
+    {
+      "id": 619,
+      "user_id": 1001,
+      "category_id": 303,
+      "parent_task_id": null,
+      "goal_id": 402,
+      "milestone_id": 505,
+      "recurrence_id": 1201,
+      "occurrence_at": "2026-12-22T17:00:00+01:00",
+      "title": "Update portfolio outline",
+      "description": "Add the latest project to the portfolio outline.",
+      "priority": "medium",
+      "status": "todo",
+      "deadline_at": "2026-12-22T17:00:00+01:00",
+      "completed_at": null,
+      "archived_at": null,
+      "created_at": "2026-12-16T00:00:01+01:00"
+    }
+  ],
+  "task_reminders": [
+    {
+      "id": 701,
+      "task_id": 602,
+      "minutes_before": 60
+    },
+    {
+      "id": 702,
+      "task_id": 604,
+      "minutes_before": 30
+    },
+    {
+      "id": 703,
+      "task_id": 617,
+      "minutes_before": 1440
+    }
+  ],
+  "events": [
+    {
+      "id": 801,
+      "user_id": 1001,
+      "title": "Team Meeting",
+      "description": "Weekly project check-in.",
+      "start_date": "2026-12-16",
+      "start_time": "16:00:00",
+      "repeat_unit": null,
+      "interval_count": 1,
+      "days_of_week": null,
+      "stopped_on": null
+    },
+    {
+      "id": 802,
+      "user_id": 1001,
+      "title": "Dentist appointment",
+      "description": null,
+      "start_date": "2026-12-23",
+      "start_time": "09:30:00",
+      "repeat_unit": null,
+      "interval_count": 1,
+      "days_of_week": null,
+      "stopped_on": null
+    }
+  ],
+  "habits": [
+    {
+      "id": 901,
+      "user_id": 1001,
+      "name": "Drink Water",
+      "frequency": "daily",
+      "days_of_week": null,
+      "target_value": 8,
+      "target_unit": "glasses",
+      "created_at": "2026-11-20T09:00:00+01:00"
+    },
+    {
+      "id": 902,
+      "user_id": 1001,
+      "name": "Read for 30 mins",
+      "frequency": "daily",
+      "days_of_week": null,
+      "target_value": 30,
+      "target_unit": "minutes",
+      "created_at": "2026-11-20T09:05:00+01:00"
+    },
+    {
+      "id": 903,
+      "user_id": 1001,
+      "name": "Exercise",
+      "frequency": "specific_days",
+      "days_of_week": [
+        "mon",
+        "wed",
+        "fri"
+      ],
+      "target_value": 30,
+      "target_unit": "minutes",
+      "created_at": "2026-11-20T09:10:00+01:00"
+    }
+  ],
+  "habit_logs": [
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-01",
+      "status": "completed",
+      "checked_at": "2026-12-01T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-01",
+      "status": "completed",
+      "checked_at": "2026-12-01T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-02",
+      "status": "completed",
+      "checked_at": "2026-12-02T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-02",
+      "status": "completed",
+      "checked_at": "2026-12-02T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-02",
+      "status": "completed",
+      "checked_at": "2026-12-02T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-03",
+      "status": "completed",
+      "checked_at": "2026-12-03T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-03",
+      "status": "completed",
+      "checked_at": "2026-12-03T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-04",
+      "status": "completed",
+      "checked_at": "2026-12-04T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-04",
+      "status": "completed",
+      "checked_at": "2026-12-04T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-04",
+      "status": "completed",
+      "checked_at": "2026-12-04T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-05",
+      "status": "completed",
+      "checked_at": "2026-12-05T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-05",
+      "status": "completed",
+      "checked_at": "2026-12-05T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-06",
+      "status": "completed",
+      "checked_at": "2026-12-06T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-06",
+      "status": "completed",
+      "checked_at": "2026-12-06T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-07",
+      "status": "completed",
+      "checked_at": "2026-12-07T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-07",
+      "status": "completed",
+      "checked_at": "2026-12-07T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-07",
+      "status": "completed",
+      "checked_at": "2026-12-07T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-08",
+      "status": "completed",
+      "checked_at": "2026-12-08T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-08",
+      "status": "completed",
+      "checked_at": "2026-12-08T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-09",
+      "status": "completed",
+      "checked_at": "2026-12-09T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-09",
+      "status": "completed",
+      "checked_at": "2026-12-09T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-09",
+      "status": "completed",
+      "checked_at": "2026-12-09T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-10",
+      "status": "completed",
+      "checked_at": "2026-12-10T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-10",
+      "status": "completed",
+      "checked_at": "2026-12-10T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-11",
+      "status": "completed",
+      "checked_at": "2026-12-11T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-11",
+      "status": "completed",
+      "checked_at": "2026-12-11T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-11",
+      "status": "completed",
+      "checked_at": "2026-12-11T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-12",
+      "status": "completed",
+      "checked_at": "2026-12-12T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-12",
+      "status": "completed",
+      "checked_at": "2026-12-12T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-13",
+      "status": "completed",
+      "checked_at": "2026-12-13T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-13",
+      "status": "completed",
+      "checked_at": "2026-12-13T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-14",
+      "status": "completed",
+      "checked_at": "2026-12-14T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-14",
+      "status": "completed",
+      "checked_at": "2026-12-14T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-14",
+      "status": "completed",
+      "checked_at": "2026-12-14T18:30:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-15",
+      "status": "completed",
+      "checked_at": "2026-12-15T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-15",
+      "status": "completed",
+      "checked_at": "2026-12-15T20:10:00+01:00"
+    },
+    {
+      "habit_id": 901,
+      "scheduled_date": "2026-12-16",
+      "status": "completed",
+      "checked_at": "2026-12-16T08:10:00+01:00"
+    },
+    {
+      "habit_id": 902,
+      "scheduled_date": "2026-12-16",
+      "status": "completed",
+      "checked_at": "2026-12-16T20:10:00+01:00"
+    },
+    {
+      "habit_id": 903,
+      "scheduled_date": "2026-12-16",
+      "status": "completed",
+      "checked_at": "2026-12-16T18:30:00+01:00"
+    }
+  ],
+  "progress_log": [
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 606,
+      "local_date": "2026-12-10"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 607,
+      "local_date": "2026-12-11"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 608,
+      "local_date": "2026-12-12"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 609,
+      "local_date": "2026-12-13"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 610,
+      "local_date": "2026-12-14"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 611,
+      "local_date": "2026-12-15"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 601,
+      "local_date": "2026-12-16"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 614,
+      "local_date": "2026-12-15"
+    },
+    {
+      "user_id": 1001,
+      "kind": "task_completed",
+      "source_id": 615,
+      "local_date": "2026-12-16"
+    },
+    {
+      "user_id": 1001,
+      "kind": "milestone_completed",
+      "source_id": 501,
+      "local_date": "2026-11-28"
+    },
+    {
+      "user_id": 1001,
+      "kind": "milestone_completed",
+      "source_id": 502,
+      "local_date": "2026-12-16"
+    },
+    {
+      "user_id": 1001,
+      "kind": "milestone_completed",
+      "source_id": 503,
+      "local_date": "2026-12-12"
+    },
+    {
+      "user_id": 1001,
+      "kind": "goal_completed",
+      "source_id": 403,
+      "local_date": "2026-12-05"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1001,
+      "user_id": 1001,
+      "kind": "reminder",
+      "task_id": 602,
+      "goal_id": null,
+      "milestone_id": null,
+      "event_id": null,
+      "habit_id": null,
+      "dedupe_key": "task-602-reminder-20261216T1700",
+      "scheduled_for": "2026-12-16T17:00:00+01:00",
+      "sent_at": null
+    },
+    {
+      "id": 1002,
+      "user_id": 1001,
+      "kind": "reminder",
+      "task_id": null,
+      "goal_id": null,
+      "milestone_id": null,
+      "event_id": 801,
+      "habit_id": null,
+      "dedupe_key": "event-801-reminder-20261216T1530",
+      "scheduled_for": "2026-12-16T15:30:00+01:00",
+      "sent_at": null
+    },
+    {
+      "id": 1003,
+      "user_id": 1001,
+      "kind": "overdue",
+      "task_id": 617,
+      "goal_id": null,
+      "milestone_id": null,
+      "event_id": null,
+      "habit_id": null,
+      "dedupe_key": "task-617-overdue-20261220T0901",
+      "scheduled_for": "2026-12-20T09:01:00+01:00",
+      "sent_at": "2026-12-20T09:01:00+01:00"
+    }
+  ]
+}

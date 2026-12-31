@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { useHabitStore, type HabitRecord } from "../store/HabitStoreProvider";
+import { useBannerMessage } from "@/lib/messages/useBannerMessage";
 
-export const HABIT_TODAY = "2026-12-16";
+export const HABIT_TODAY = dateKey(new Date());
 export const HABIT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const HABIT_DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
@@ -22,7 +23,8 @@ export function habitFrequencyLabel(habit: HabitRecord) {
 
 export function useHabitsViewModel() {
   const { habits, logs } = useHabitStore();
-  return useMemo(() => habits.map((habit) => {
+  const bannerMessage = useBannerMessage("habits");
+  const items = useMemo(() => habits.map((habit) => {
     const completedLogs = logs.filter((log) => log.habit_id === habit.id && log.status === "completed");
     let streak = 0;
     let cursor = parseDate(HABIT_TODAY);
@@ -50,4 +52,5 @@ export function useHabitsViewModel() {
     });
     return { ...habit, percentage, streak, week };
   }), [habits, logs]);
+  return { habits: items, bannerMessage };
 }

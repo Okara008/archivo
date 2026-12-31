@@ -22,7 +22,7 @@ function toStoredTime(hour: number, minute: number, period: "AM" | "PM") {
 
 export default function HabitFormView() {
   const params = useLocalSearchParams<{ habitId?: string }>();
-  const habitId = Number(params.habitId);
+  const habitId = params.habitId;
   const { habits, addHabit, updateHabit } = useHabitStore();
   const habit = habits.find((item) => item.id === habitId);
   const [name, setName] = useState(habit?.name ?? "");

@@ -1,106 +1,67 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import currentUser from "@/lib/mock/currentUser.json";
+import { createId } from "@/lib/data/localDatabase";
+import { getClientDateContext } from "@/lib/dateContext";
+import { useLocalDatabase } from "@/lib/data/useLocalDatabase";
+import type { GoalCategoryRecord, GoalRecord, MilestoneRecord } from "@/lib/data/types";
 
-export type GoalTerm = "short" | "long";
-export type GoalPriority = "low" | "medium" | "high";
-export type GoalRecord = {
-  id: number;
-  user_id: number;
-  category_id: number | null;
-  title: string;
-  description: string | null;
-  term: GoalTerm;
-  priority: GoalPriority;
-  deadline_at: string | null;
-  completed_at: string | null;
-  archived_at: string | null;
-  created_at: string;
-};
-export type MilestoneRecord = {
-  id: number;
-  goal_id: number;
-  title: string;
-  deadline_at: string | null;
-  completed_at: string | null;
-};
-export type GoalCategory = { id: number; user_id: number; name: string };
+export type GoalTerm = GoalRecord["term"];
+export type GoalPriority = GoalRecord["priority"];
+export type { GoalRecord, MilestoneRecord };
+export type GoalCategory = GoalCategoryRecord;
 export type GoalDraft = Pick<GoalRecord, "category_id" | "title" | "description" | "term" | "priority" | "deadline_at">;
 export type MilestoneDraft = Pick<MilestoneRecord, "title" | "deadline_at">;
 
-type GoalStoreValue = {
-  goals: GoalRecord[];
-  milestones: MilestoneRecord[];
-  categories: GoalCategory[];
-  addGoal: (draft: GoalDraft) => number;
-  updateGoal: (id: number, draft: GoalDraft) => void;
-  setGoalCompleted: (id: number, completed: boolean) => void;
-  archiveGoal: (id: number, archived: boolean) => void;
-  deleteGoal: (id: number) => void;
-  addMilestone: (goalId: number, draft: MilestoneDraft) => number;
-  updateMilestone: (id: number, draft: MilestoneDraft) => void;
-  setMilestoneCompleted: (id: number, completed: boolean) => void;
-  deleteMilestone: (id: number) => void;
-};
-
-const GoalStoreContext = createContext<GoalStoreValue | null>(null);
-
-export function GoalStoreProvider({ children }: { children: ReactNode }) {
-  const [goals, setGoals] = useState<GoalRecord[]>(() => currentUser.goals as GoalRecord[]);
-  const [milestones, setMilestones] = useState<MilestoneRecord[]>(() => currentUser.milestones as MilestoneRecord[]);
-  const categories = currentUser.goal_categories as GoalCategory[];
-  const nextGoalId = useRef(Math.max(0, ...(currentUser.goals as GoalRecord[]).map((goal) => goal.id)) + 1);
-  const nextMilestoneId = useRef(Math.max(0, ...(currentUser.milestones as MilestoneRecord[]).map((milestone) => milestone.id)) + 1);
-
-  const value = useMemo<GoalStoreValue>(() => ({
-    goals,
-    milestones,
-    categories,
-    addGoal(draft) {
-      const id = nextGoalId.current++;
-      setGoals((current) => [...current, {
-        id,
-        user_id: currentUser.user.id,
-        ...draft,
-        completed_at: null,
-        archived_at: null,
-        created_at: new Date().toISOString(),
-      }]);
-      return id;
-    },
-    updateGoal(id, draft) {
-      setGoals((current) => current.map((goal) => goal.id === id ? { ...goal, ...draft } : goal));
-    },
-    setGoalCompleted(id, completed) {
-      setGoals((current) => current.map((goal) => goal.id === id ? { ...goal, completed_at: completed ? new Date().toISOString() : null } : goal));
-    },
-    archiveGoal(id, archived) {
-      setGoals((current) => current.map((goal) => goal.id === id ? { ...goal, archived_at: archived ? new Date().toISOString() : null } : goal));
-    },
-    deleteGoal(id) {
-      setGoals((current) => current.filter((goal) => goal.id !== id));
-      setMilestones((current) => current.filter((milestone) => milestone.goal_id !== id));
-    },
-    addMilestone(goalId, draft) {
-      const id = nextMilestoneId.current++;
-      setMilestones((current) => [...current, { id, goal_id: goalId, ...draft, completed_at: null }]);
-      return id;
-    },
-    updateMilestone(id, draft) {
-      setMilestones((current) => current.map((milestone) => milestone.id === id ? { ...milestone, ...draft } : milestone));
-    },
-    setMilestoneCompleted(id, completed) {
-      setMilestones((current) => current.map((milestone) => milestone.id === id ? { ...milestone, completed_at: completed ? new Date().toISOString() : null } : milestone));
-    },
-    deleteMilestone(id) {
-      setMilestones((current) => current.filter((milestone) => milestone.id !== id));
-    },
-  }), [goals, milestones, categories]);
-
-  return <GoalStoreContext.Provider value={value}>{children}</GoalStoreContext.Provider>;
-}
-
 export function useGoalStore() {
-  const value = useContext(GoalStoreContext);
-  if (!value) throw new Error("useGoalStore must be used inside GoalStoreProvider");
-  return value;
+  const { database, isLoading, commit } = useLocalDatabase();
+  const { goals, milestones, goal_categories: categories } = database;
+  return {
+    goals, milestones, categories, isLoading,
+    addGoal(draft: GoalDraft) {
+      const id = createId();
+      const goal: GoalRecord = { id, user_id: database.user.id, ...draft, completed_at: null, archived_at: null, created_at: new Date().toISOString() };
+      commit((current) => ({ ...current, goals: [...current.goals, goal] }));
+      return id;
+    },
+    updateGoal(id: string, draft: GoalDraft) { commit((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, ...draft } : goal) })); },
+    setGoalCompleted(id: string, completed: boolean) {
+      commit((current) => {
+        const goal = current.goals.find((item) => item.id === id);
+        if (!goal) return current;
+        const completed_at = completed ? (goal.completed_at ?? new Date().toISOString()) : null;
+        const progress = current.progress_log.filter((item) => !(item.kind === "goal_completed" && item.source_id === id));
+        return { ...current, goals: current.goals.map((item) => item.id === id ? { ...item, completed_at } : item), progress_log: completed ? [...progress, { id: createId(), user_id: goal.user_id, kind: "goal_completed", source_id: id, local_date: getClientDateContext().currentDate }] : progress };
+      });
+    },
+    archiveGoal(id: string, archived: boolean) { commit((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, archived_at: archived ? new Date().toISOString() : null } : goal) })); },
+    deleteGoal(id: string) {
+      commit((current) => {
+        const milestoneIds = new Set(current.milestones.filter((milestone) => milestone.goal_id === id).map((milestone) => milestone.id));
+        return {
+          ...current,
+          goals: current.goals.filter((goal) => goal.id !== id),
+          milestones: current.milestones.filter((milestone) => milestone.goal_id !== id),
+          tasks: current.tasks.map((task) => ({ ...task, ...(task.goal_id === id ? { goal_id: null } : {}), ...(task.milestone_id && milestoneIds.has(task.milestone_id) ? { milestone_id: null } : {}) })),
+          progress_log: current.progress_log.filter((item) => item.source_id !== id && !milestoneIds.has(item.source_id)),
+          notifications: current.notifications.filter((item) => item.goal_id !== id && (!item.milestone_id || !milestoneIds.has(item.milestone_id))),
+        };
+      });
+    },
+    addMilestone(goalId: string, draft: MilestoneDraft) {
+      const id = createId();
+      const milestone: MilestoneRecord = { id, goal_id: goalId, ...draft, completed_at: null };
+      commit((current) => ({ ...current, milestones: [...current.milestones, milestone] }));
+      return id;
+    },
+    updateMilestone(id: string, draft: MilestoneDraft) { commit((current) => ({ ...current, milestones: current.milestones.map((milestone) => milestone.id === id ? { ...milestone, ...draft } : milestone) })); },
+    setMilestoneCompleted(id: string, completed: boolean) {
+      commit((current) => {
+        const milestone = current.milestones.find((item) => item.id === id);
+        if (!milestone) return current;
+        const completed_at = completed ? (milestone.completed_at ?? new Date().toISOString()) : null;
+        const progress = current.progress_log.filter((item) => !(item.kind === "milestone_completed" && item.source_id === id));
+        const user = current.goals.find((goal) => goal.id === milestone.goal_id);
+        return { ...current, milestones: current.milestones.map((item) => item.id === id ? { ...item, completed_at } : item), progress_log: completed && user ? [...progress, { id: createId(), user_id: user.user_id, kind: "milestone_completed", source_id: id, local_date: getClientDateContext().currentDate }] : progress };
+      });
+    },
+    deleteMilestone(id: string) { commit((current) => ({ ...current, milestones: current.milestones.filter((milestone) => milestone.id !== id), tasks: current.tasks.map((task) => task.milestone_id === id ? { ...task, milestone_id: null } : task), notifications: current.notifications.filter((item) => item.milestone_id !== id), progress_log: current.progress_log.filter((item) => item.source_id !== id) })); },
+  };
 }

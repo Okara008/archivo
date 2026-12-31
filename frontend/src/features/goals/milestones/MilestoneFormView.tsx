@@ -22,7 +22,7 @@ export default function MilestoneFormView() {
   const milestone = goalStore.milestones.find((item) => String(item.id) === milestoneId && String(item.goal_id) === goalId);
   const [title, setTitle] = useState(milestone?.title ?? "");
   const [deadline, setDeadline] = useState(milestone?.deadline_at ? formatTaskDate(milestone.deadline_at) : "");
-  const [selectedTaskIds, setSelectedTaskIds] = useState<number[]>(() => milestone
+  const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>(() => milestone
     ? taskStore.tasks.filter((task) => task.milestone_id === milestone.id).map((task) => task.id)
     : []);
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -33,9 +33,9 @@ export default function MilestoneFormView() {
     const day = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), index - firstWeekday + 1);
     return day.getMonth() === calendarMonth.getMonth() ? day : null;
   });
-  const linkableTasks = taskStore.tasks.filter((task) => task.parent_task_id === null && task.archived_at === null && (task.goal_id === Number(goalId) || selectedTaskIds.includes(task.id)));
+  const linkableTasks = taskStore.tasks.filter((task) => task.parent_task_id === null && task.archived_at === null && (task.goal_id === goalId || selectedTaskIds.includes(task.id)));
 
-  function toggleTask(taskId: number) {
+  function toggleTask(taskId: string) {
     setSelectedTaskIds((current) => current.includes(taskId) ? current.filter((id) => id !== taskId) : [...current, taskId]);
   }
 

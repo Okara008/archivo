@@ -12,7 +12,7 @@ const monthNames = ["January", "February", "March", "April", "May", "June", "Jul
 
 export default function HabitHistoryView() {
   const { habitId: rawId } = useLocalSearchParams<{ habitId: string }>();
-  const id = Number(rawId);
+  const id = rawId;
   const { habits, logs, toggleCheckIn, deleteHabit } = useHabitStore();
   const habit = habits.find((item) => item.id === id);
   const [viewMonth, setViewMonth] = useState(() => { const today = parseDate(HABIT_TODAY); return new Date(today.getFullYear(), today.getMonth(), 1); });

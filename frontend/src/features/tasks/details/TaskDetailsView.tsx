@@ -2,7 +2,6 @@ import { useLocalSearchParams, useRouter, Link, type Href } from "expo-router";
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MainBackground from "@/components/MainBackground";
-import currentUser from "@/lib/mock/currentUser.json";
 import TaskPageHeader from "../components/TaskPageHeader";
 import { useTaskStore } from "../store/TaskStoreProvider";
 import { formatTaskDateTime, taskCategoryName, taskStatusLabel } from "../taskUtils";
@@ -13,6 +12,7 @@ export default function TaskDetailsView() {
   const store = useTaskStore();
   const task = store.tasks.find((item) => String(item.id) === taskId);
   const subtasks = task ? store.tasks.filter((item) => item.parent_task_id === task.id) : [];
+  const reminderMinutes = task ? store.taskReminders.find((item) => item.task_id === task.id)?.minutes_before : undefined;
 
   if (!task) {
     return <MainBackground><View style={styles.missing}><Text style={styles.title}>Task not found</Text></View></MainBackground>;
@@ -36,15 +36,21 @@ export default function TaskDetailsView() {
             />
           </View>
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Text style={styles.taskTitle}>{task.title}</Text>
-            {task.description ? <Text style={styles.description}>{task.description}</Text> : null}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled style={styles.taskTitleScroll}>
+              <Text numberOfLines={1} style={styles.taskTitle}>{task.title}</Text>
+            </ScrollView>
+            {task.description ? (
+              <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.descriptionScroll}>
+                <Text style={styles.description}>{task.description}</Text>
+              </ScrollView>
+            ) : null}
             <View style={styles.infoCard}>
               <InfoRow label="Category" value={taskCategoryName(task, store.categories)} />
               <InfoRow label="Priority" value={task.priority[0].toUpperCase() + task.priority.slice(1)} />
               <InfoRow label="Status" value={taskStatusLabel(task.status)} />
               <InfoRow label="Deadline" value={formatTaskDateTime(task.deadline_at)} />
               <InfoRow label="Repeat" value={task.recurrence_id ? "Weekly" : "Does not repeat"} />
-              <InfoRow label="Reminder" value={reminderLabel(task.id)} last />
+              <InfoRow label="Reminder" value={reminderLabel(reminderMinutes)} last />
             </View>
 
             {subtasks.length ? (
@@ -56,7 +62,9 @@ export default function TaskDetailsView() {
                       <View style={[styles.check, subtask.status === "completed" && styles.checkDone]}>
                         {subtask.status === "completed" ? <Text style={styles.checkMark}>✓</Text> : null}
                       </View>
-                      <Text style={styles.subtaskName}>{subtask.title}</Text>
+                      <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.subtaskTitleScroll}>
+                        <Text style={styles.subtaskName}>{subtask.title}</Text>
+                      </ScrollView>
                     </View>
                   ))}
                 </View>
@@ -86,8 +94,7 @@ function InfoRow({ label, value, last }: { label: string; value: string; last?: 
   return <View style={[styles.infoRow, last && styles.lastRow]}><Text style={styles.infoLabel}>{label}</Text><Text style={styles.infoValue}>{value}</Text></View>;
 }
 
-function reminderLabel(taskId: number) {
-  const minutes = currentUser.task_reminders.find((item) => item.task_id === taskId)?.minutes_before;
+function reminderLabel(minutes: number | undefined) {
   if (minutes === undefined) return "None";
   if (minutes === 60) return "1 hour before";
   if (minutes === 1440) return "1 day before";
@@ -100,8 +107,10 @@ const styles = StyleSheet.create({
   stickyHeader: { paddingHorizontal: 20, paddingTop: 8 },
   content: { paddingHorizontal: 20, paddingTop: 0, paddingBottom: 18 },
   title: { color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 24 },
-  taskTitle: { color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 25, lineHeight: 33, marginTop: 3 },
-  description: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 21, marginTop: 12, marginBottom: 16 },
+  taskTitleScroll: { flexGrow: 0, marginTop: 3 },
+  taskTitle: { flexShrink: 0, color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 25, lineHeight: 33 },
+  descriptionScroll: { flexGrow: 0, maxHeight: 105, marginTop: 12, marginBottom: 16 },
+  description: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 21 },
   infoCard: { overflow: "hidden", backgroundColor: "#FFFFFF", borderWidth: 2, borderColor: "#D2C2F8", borderRadius: 23 },
   infoRow: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: "#E7E1F1" },
   lastRow: { borderBottomWidth: 0 },
@@ -113,7 +122,8 @@ const styles = StyleSheet.create({
   check: { width: 22, height: 22, borderRadius: 12, borderWidth: 2, borderColor: "#B9B1CB", alignItems: "center", justifyContent: "center" },
   checkDone: { backgroundColor: "#B83218", borderColor: "#B83218" },
   checkMark: { color: "#FFFFFF", fontFamily: "Nunito_700Bold", fontSize: 13 },
-  subtaskName: { color: "#17132A", fontFamily: "Nunito_400Regular", fontSize: 14 },
+  subtaskTitleScroll: { flex: 1, height: 40 },
+  subtaskName: { color: "#17132A", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 20 },
   actions: { paddingHorizontal: 20, paddingBottom: 10, gap: 9 },
   completeButton: { height: 54, alignItems: "center", justifyContent: "center", backgroundColor: "#B83218", borderRadius: 28, borderBottomWidth: 4, borderBottomColor: "#2E1868" },
   completeText: { color: "#FFFFFF", fontFamily: "Nunito_800ExtraBold", fontSize: 16 },

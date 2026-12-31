@@ -15,7 +15,7 @@ function repeatFor(event: CalendarEvent | undefined): RepeatKey { if (!event?.re
 
 export default function CalendarEventFormView() {
   const params = useLocalSearchParams<{ eventId?: string }>();
-  const eventId = Number(params.eventId);
+  const eventId = params.eventId;
   const { events, addEvent, updateEvent, stopRepeating, deleteEvent } = useCalendarStore();
   const event = events.find((item) => item.id === eventId);
   const [title, setTitle] = useState(event?.title ?? "");

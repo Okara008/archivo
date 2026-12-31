@@ -26,11 +26,11 @@ export default function GoalFormView() {
   const [title, setTitle] = useState(editingGoal?.title ?? "");
   const [description, setDescription] = useState(editingGoal?.description ?? "");
   const [term, setTerm] = useState<GoalTerm>(editingGoal?.term ?? "short");
-  const [categoryId, setCategoryId] = useState<number | null>(editingGoal?.category_id ?? goalStore.categories[0]?.id ?? null);
+  const [categoryId, setCategoryId] = useState<string | null>(editingGoal?.category_id ?? goalStore.categories[0]?.id ?? null);
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [priority, setPriority] = useState<GoalPriority>(editingGoal?.priority ?? "medium");
   const [deadline, setDeadline] = useState(initialDate(editingGoal?.deadline_at));
-  const [selectedTaskIds, setSelectedTaskIds] = useState<number[]>(() => editingGoal
+  const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>(() => editingGoal
     ? taskStore.tasks.filter((task) => task.goal_id === editingGoal.id && task.parent_task_id === null).map((task) => task.id)
     : []);
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -66,7 +66,7 @@ export default function GoalFormView() {
     router.replace({ pathname: "/goals/[goalId]" as Href, params: { goalId: String(savedGoalId) } } as Href);
   }
 
-  function toggleTask(taskId: number) {
+  function toggleTask(taskId: string) {
     setSelectedTaskIds((current) => current.includes(taskId) ? current.filter((id) => id !== taskId) : [...current, taskId]);
   }
 

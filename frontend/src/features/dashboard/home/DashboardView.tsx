@@ -13,6 +13,8 @@ import Svg, { Circle, Path } from "react-native-svg";
 import MainBackground from "@/components/MainBackground";
 import DashboardTabBar from "../components/DashboardTabBar";
 import { useDashboardViewModel } from "./useDashboardViewModel";
+import { useHabitStore } from "@/features/habits/store/HabitStoreProvider";
+import { getClientDateContext } from "@/lib/dateContext";
 
 function BrandHeader() {
   return (
@@ -68,10 +70,11 @@ function ProgressBar({ value }: { value: number }) {
 }
 
 function QuickAction({ label }: { label: string }) {
+  const href = label === "+ Add Task" ? "/tasks/new" : label === "Add Goal" ? "/goals/new" : "/assistant";
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={label === "+ Add Task" ? () => router.push("/tasks/new") : undefined}
+      onPress={() => router.push(href as Href)}
       style={({ pressed }) => [styles.quickAction, pressed && styles.pressed]}
     >
       <Text style={styles.quickActionText}>{label}</Text>
@@ -82,7 +85,7 @@ function QuickAction({ label }: { label: string }) {
 function DashboardEmptyState() {
   return (
     <>
-      <Text style={styles.emptyGreeting}>Hello, David</Text>
+      <Text style={styles.emptyGreeting}>Welcome to Archievo</Text>
       <View style={styles.emptyContent}>
         <Image
           source={require("../../../../assets/logo/mascot.svg")}
@@ -91,21 +94,29 @@ function DashboardEmptyState() {
           accessibilityLabel="Archievo mascot"
         />
         <Text style={styles.emptyTitle}>Your dashboard is empty</Text>
-        <Text style={styles.emptyCopy}>
-          Add a task or a goal to get started, or ask the AI to show you how the app works.
-        </Text>
+        <Text style={styles.emptyCopy}>You’re just getting started. Add a task, goal, or habit to begin building your routine.</Text>
       </View>
       <View style={styles.emptyActions}>
-        <Link href="/tasks/new" asChild><Pressable style={StyleSheet.flatten([styles.emptyButton, styles.emptyPrimary])}><Text style={styles.emptyPrimaryText}>Add Task</Text></Pressable></Link>
-        <Pressable style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Add Goal</Text></Pressable>
-        <Pressable style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Ask AI</Text></Pressable>
+        <Link href="/profile" asChild>
+          <Pressable accessibilityRole="button" style={StyleSheet.flatten([styles.profileButton, styles.emptyPrimary])}>
+            <Text style={styles.emptyPrimaryText}>Build Your Profile</Text>
+          </Pressable>
+        </Link>
+        <View style={styles.emptyActionGrid}>
+          <Link href="/tasks/new" asChild><Pressable accessibilityRole="button" style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Add Task</Text></Pressable></Link>
+          <Link href="/goals/new" asChild><Pressable accessibilityRole="button" style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Add Goal</Text></Pressable></Link>
+          <Link href="/habits/new" asChild><Pressable accessibilityRole="button" style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Add Habit</Text></Pressable></Link>
+          <Link href="/assistant" asChild><Pressable accessibilityRole="button" style={styles.emptyButton}><Text style={styles.emptySecondaryText}>Ask AI</Text></Pressable></Link>
+        </View>
       </View>
     </>
   );
 }
 
 export default function DashboardView() {
-  const { data, isEmpty, weeklyProgress } = useDashboardViewModel();
+  const { data, isEmpty, weeklyProgress, bannerMessage } = useDashboardViewModel();
+  const { toggleCheckIn } = useHabitStore();
+  const today = getClientDateContext().currentDate;
 
   return (
     <MainBackground>
@@ -126,9 +137,7 @@ export default function DashboardView() {
                     accessibilityLabel="Archievo mascot"
                   />
                   <View style={styles.greetingCard}>
-                    <Text style={styles.greetingMessage}>
-                      Hello, {data.userName}! {data.completedHabits} of {data.totalHabits} habits done. One to go.
-                    </Text>
+                    {bannerMessage ? <Text style={styles.greetingMessage}>{bannerMessage}</Text> : null}
                     <Text style={styles.greetingDate}>{data.dateLabel}</Text>
                   </View>
                 </View>
@@ -139,7 +148,12 @@ export default function DashboardView() {
                   <QuickAction label="Ask AI" />
                 </View>
 
-                <View style={styles.taskSummary}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Tasks. ${data.tasksCompleted} completed, ${data.tasksPending} pending. Open tasks.`}
+                  onPress={() => router.push("/tasks" as Href)}
+                  style={({ pressed }) => [styles.taskSummary, pressed && styles.pressed]}
+                >
                   <View style={styles.taskSummaryCopy}>
                     <Text style={styles.taskSummaryLabel}>Tasks</Text>
                     <Text style={styles.taskSummaryValue}>
@@ -147,7 +161,7 @@ export default function DashboardView() {
                     </Text>
                   </View>
                   <ProgressRing percent={data.taskCompletion} />
-                </View>
+                </Pressable>
 
                 <View style={styles.streakRow}>
                   <View style={styles.streakCard}>
@@ -182,12 +196,19 @@ export default function DashboardView() {
                     <Text style={styles.panelAction}>{data.completedHabits} / {data.totalHabits} · See all</Text>
                   </View>
                   {data.habits.map((habit) => (
-                    <View key={habit.title} style={styles.habitRow}>
+                    <Pressable
+                      key={habit.id}
+                      accessibilityRole="checkbox"
+                      accessibilityLabel={`${habit.title}, ${habit.completed ? "completed today" : "not completed today"}`}
+                      accessibilityState={{ checked: habit.completed }}
+                      onPress={() => toggleCheckIn(habit.id, today)}
+                      style={({ pressed }) => [styles.habitRow, pressed && styles.pressed]}
+                    >
                       <View style={[styles.habitCheck, habit.completed && styles.habitCheckDone]}>
                         {habit.completed ? <Text style={styles.habitCheckMark}>✓</Text> : null}
                       </View>
                       <Text style={styles.habitName}>{habit.title}</Text>
-                    </View>
+                    </Pressable>
                   ))}
                 </View>
 
@@ -198,7 +219,9 @@ export default function DashboardView() {
                   </View>
                   {data.upcoming.map((item) => (
                     <View key={item.title} style={styles.upcomingItem}>
-                      <Text style={styles.upcomingTitle}>{item.title}</Text>
+                      <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.upcomingTitleScroll}>
+                        <Text style={styles.upcomingTitle}>{item.title}</Text>
+                      </ScrollView>
                       <Text style={styles.upcomingDetail}>{item.detail}</Text>
                     </View>
                   ))}
@@ -264,12 +287,13 @@ const styles = StyleSheet.create({
   goalPercent: { color: "#252137", fontFamily: "Nunito_700Bold", fontSize: 14, lineHeight: 19 },
   progressTrack: { width: "100%", height: 6, overflow: "hidden", backgroundColor: "#EEEAF6", borderRadius: 4 },
   progressFill: { height: "100%", backgroundColor: "#5630AF", borderRadius: 4 },
-  habitRow: { flexDirection: "row", alignItems: "center", minHeight: 34, gap: 10 },
+  habitRow: { flexDirection: "row", alignItems: "center", minHeight: 44, gap: 10 },
   habitCheck: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: "#B9B1CB", alignItems: "center", justifyContent: "center" },
   habitCheckDone: { backgroundColor: "#5B2FC0", borderColor: "#5B2FC0" },
   habitCheckMark: { color: "#FFFFFF", fontFamily: "Nunito_700Bold", fontSize: 12, lineHeight: 15 },
   habitName: { color: "#252137", fontFamily: "Nunito_400Regular", fontSize: 14 },
   upcomingItem: { marginBottom: 12 },
+  upcomingTitleScroll: { flexGrow: 0, maxHeight: 84 },
   upcomingTitle: { color: "#252137", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 21 },
   upcomingDetail: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 12, lineHeight: 18, marginTop: 2 },
   tabSafeArea: { backgroundColor: "#FFFFFF" },
@@ -280,7 +304,9 @@ const styles = StyleSheet.create({
   emptyTitle: { color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 22, lineHeight: 30, textAlign: "center" },
   emptyCopy: { color: "#252137", fontFamily: "Nunito_400Regular", fontSize: 15, lineHeight: 23, textAlign: "center", marginTop: 14 },
   emptyActions: { gap: 10, paddingBottom: 16 },
-  emptyButton: { height: 52, alignItems: "center", justifyContent: "center", backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#D1C3F2", borderBottomWidth: 4, borderBottomColor: "#2E1868", borderRadius: 28 },
+  profileButton: { height: 56, alignItems: "center", justifyContent: "center", borderRadius: 28, borderBottomWidth: 4, borderBottomColor: "#32146B" },
+  emptyActionGrid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 10 },
+  emptyButton: { width: "48%", height: 52, alignItems: "center", justifyContent: "center", backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#D1C3F2", borderBottomWidth: 4, borderBottomColor: "#2E1868", borderRadius: 28 },
   emptyPrimary: { backgroundColor: "#5B2FC0", borderColor: "#5B2FC0" },
   emptyPrimaryText: { color: "#FFFFFF", fontFamily: "Nunito_800ExtraBold", fontSize: 16 },
   emptySecondaryText: { color: "#5B2FC0", fontFamily: "Nunito_800ExtraBold", fontSize: 16 },

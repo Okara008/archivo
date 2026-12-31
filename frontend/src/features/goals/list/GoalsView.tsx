@@ -19,7 +19,7 @@ function ProgressBar({ value }: { value: number }) {
 
 export default function GoalsView() {
   const [filter, setFilter] = useState<GoalFilter>("active");
-  const { goals } = useGoalsViewModel(filter);
+  const { goals, bannerMessage } = useGoalsViewModel(filter);
 
   return (
     <MainBackground>
@@ -33,10 +33,10 @@ export default function GoalsView() {
                 <Text style={styles.addText}>+</Text>
               </Pressable>
             </View>
-            <View style={styles.motivationRow}>
+            {bannerMessage ? <View style={styles.motivationRow}>
               <Image source={require("../../../../assets/logo/mascot.svg")} style={styles.mascot} contentFit="contain" accessibilityLabel="Archievo mascot" />
-              <View style={styles.callout}><Text style={styles.calloutText}>One more milestone to finish your semester goal.</Text></View>
-            </View>
+              <View style={styles.callout}><Text style={styles.calloutText}>{bannerMessage}</Text></View>
+            </View> : null}
           </View>
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             <View style={styles.filterTray}>
@@ -54,7 +54,7 @@ export default function GoalsView() {
                     <Text style={[styles.priorityText, goal.priority === "high" ? styles.priorityHighText : goal.priority === "medium" ? styles.priorityMediumText : styles.priorityLowText]}>{goal.priority[0].toUpperCase() + goal.priority.slice(1)}</Text>
                   </View>
                 </View>
-                <Text style={styles.goalTitle}>{goal.title}</Text>
+                <Text numberOfLines={2} style={styles.goalTitle}>{goal.title}</Text>
                 <ProgressBar value={goal.progress} />
                 <View style={styles.progressInfo}>
                   <Text style={styles.progressCopy}>{goal.completedMilestones} / {goal.totalMilestones} milestones</Text>

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTaskStore } from "../store/TaskStoreProvider";
 import { rootTasks } from "../taskUtils";
+import { useBannerMessage } from "@/lib/messages/useBannerMessage";
 
 export type TaskStatusFilter = "all" | "todo" | "in_progress" | "completed";
 
@@ -16,6 +17,7 @@ export function useTasksViewModel({
   categoryId?: string;
 }) {
   const store = useTaskStore();
+  const bannerMessage = useBannerMessage("tasks");
   const tasks = useMemo(() => {
     const query = search.trim().toLowerCase();
     return rootTasks(store.tasks)
@@ -27,5 +29,5 @@ export function useTasksViewModel({
       .sort((a, b) => (a.deadline_at ?? "9999").localeCompare(b.deadline_at ?? "9999"));
   }, [categoryId, priority, search, status, store.tasks]);
 
-  return { tasks, categories: store.categories, setTaskStatus: store.setTaskStatus };
+  return { tasks, categories: store.categories, setTaskStatus: store.setTaskStatus, bannerMessage };
 }

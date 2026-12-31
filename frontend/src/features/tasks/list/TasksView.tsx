@@ -32,7 +32,7 @@ export default function TasksView() {
     : "all";
   const [status, setStatus] = useState<TaskStatusFilter>(initialStatus);
   const [search, setSearch] = useState("");
-  const { tasks, categories, setTaskStatus } = useTasksViewModel({
+  const { tasks, categories, setTaskStatus, bannerMessage } = useTasksViewModel({
     search,
     status,
               priority: params.priority,
@@ -51,10 +51,10 @@ export default function TasksView() {
                 <Text style={styles.addText}>+</Text>
               </Pressable>
             </View>
-            <View style={styles.motivationRow}>
+            {bannerMessage ? <View style={styles.motivationRow}>
               <Image source={require("../../../../assets/logo/mascot.svg")} style={styles.mascot} contentFit="contain" accessibilityLabel="Archievo mascot" />
-              <View style={styles.callout}><Text style={styles.calloutText}>One task at a time. You are making progress.</Text></View>
-            </View>
+              <View style={styles.callout}><Text style={styles.calloutText}>{bannerMessage}</Text></View>
+            </View> : null}
           </View>
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <TextInput

@@ -5,7 +5,7 @@ import { useCalendarStore } from "../store/CalendarStoreProvider";
 import { parseCalendarDate, toCalendarDate } from "../components/CalendarDateTimeFields";
 
 export type CalendarItemKind = "event" | "task" | "milestone" | "goal";
-export type CalendarItem = { key: string; kind: CalendarItemKind; id: number; title: string; date: string; time: string | null };
+export type CalendarItem = { key: string; kind: CalendarItemKind; id: string; title: string; date: string; time: string | null };
 function shiftDate(date: string, days: number) { const value = parseCalendarDate(date); value.setDate(value.getDate() + days); return toCalendarDate(value); }
 function eventDates(event: ReturnType<typeof useCalendarStore>["events"][number], start: string, end: string) {
   const dates: string[] = [];

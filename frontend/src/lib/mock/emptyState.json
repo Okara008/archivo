@@ -1,0 +1,35 @@
+{
+  "user": {
+    "id": 1003,
+    "full_name": "",
+    "username": "",
+    "email": "",
+    "created_at": "2026-12-31T04:40:00+01:00"
+  },
+  "user_settings": {
+    "user_id": 1003,
+    "quiet_start": null,
+    "quiet_end": null,
+    "notify_tasks": true,
+    "notify_goals": true,
+    "notify_milestones": true,
+    "notify_events": true,
+    "task_remind_mins": 60,
+    "goal_remind_mins": 1440,
+    "milestone_remind_mins": 1440,
+    "event_remind_mins": 30,
+    "habit_remind_time": "08:00:00"
+  },
+  "goal_categories": [],
+  "task_categories": [],
+  "goals": [],
+  "milestones": [],
+  "task_recurrences": [],
+  "tasks": [],
+  "task_reminders": [],
+  "events": [],
+  "habits": [],
+  "habit_logs": [],
+  "progress_log": [],
+  "notifications": []
+}

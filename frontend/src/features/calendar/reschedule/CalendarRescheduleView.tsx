@@ -17,7 +17,7 @@ function combineDateTime(date: string, time: string) { return `${date}T${time.sl
 export default function CalendarRescheduleView() {
   const params = useLocalSearchParams<{ kind?: string; itemId?: string }>();
   const kind = params.kind as ItemKind | undefined;
-  const id = Number(params.itemId);
+  const id = params.itemId ?? "";
   const taskStore = useTaskStore(); const goalStore = useGoalStore(); const calendarStore = useCalendarStore();
   const task = taskStore.tasks.find((item) => kind === "task" && item.id === id);
   const event = calendarStore.events.find((item) => kind === "event" && item.id === id);

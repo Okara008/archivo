@@ -8,7 +8,7 @@ import DashboardTabBar from "@/features/dashboard/components/DashboardTabBar";
 import { useTaskStore } from "@/features/tasks/store/TaskStoreProvider";
 import { useHabitStore } from "@/features/habits/store/HabitStoreProvider";
 import { useGoalStore } from "@/features/goals/store/GoalStoreProvider";
-import currentUser from "@/lib/mock/currentUser.json";
+import { useLocalDatabase } from "@/lib/data/useLocalDatabase";
 
 type Message = { id: number; from: "assistant" | "user"; text: string };
 const suggestions = ["How to use the app", "Task advice", "Review my progress", "Suggest habits", "Motivate me"];
@@ -39,8 +39,9 @@ export default function AssistantView() {
   const [messages, setMessages] = useState(initialMessages);
   const [draft, setDraft] = useState("");
   const { tasks } = useTaskStore(); const { habits } = useHabitStore(); const { goals } = useGoalStore();
+  const { database } = useLocalDatabase();
   const pendingTasks = tasks.filter((task) => task.status !== "completed" && !task.archived_at && task.parent_task_id === null).sort((a, b) => (a.deadline_at ?? "9999").localeCompare(b.deadline_at ?? "9999"));
-  const completedCount = new Set((currentUser.progress_log as { kind: string; source_id: number }[]).filter((item) => item.kind === "task_completed").map((item) => item.source_id)).size;
+  const completedCount = new Set(database.progress_log.filter((item) => item.kind === "task_completed").map((item) => item.source_id)).size;
   const send = (text = draft) => {
     const question = text.trim();
     if (!question) return;

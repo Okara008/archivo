@@ -1,13 +1,11 @@
 import { useMemo } from "react";
-import currentUser from "@/lib/mock/currentUser.json";
 import { isOverdue } from "@/features/tasks/taskUtils";
 import { useTaskStore } from "@/features/tasks/store/TaskStoreProvider";
 import { useGoalStore } from "@/features/goals/store/GoalStoreProvider";
 import { getClientDateContext } from "@/lib/dateContext";
+import { useLocalDatabase } from "@/lib/data/useLocalDatabase";
 
 export type ProgressPeriod = "daily" | "weekly" | "monthly";
-type ProgressEntry = { kind: string; source_id: number; local_date: string };
-const entries = currentUser.progress_log as ProgressEntry[];
 export const PROGRESS_TODAY = getClientDateContext().currentDate;
 export function progressDate(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; }
 export function progressParseDate(value: string) { const [year, month, day] = value.split("-").map(Number); return new Date(year, month - 1, day); }
@@ -28,6 +26,8 @@ export function displayRange(period: ProgressPeriod, anchor: string) {
 
 export function useProgressViewModel(period: ProgressPeriod, anchor: string) {
   const { tasks } = useTaskStore(); const { goals, milestones } = useGoalStore();
+  const { database } = useLocalDatabase();
+  const entries = database.progress_log;
   return useMemo(() => {
     const range = progressRange(period, anchor);
     const dailyEntries = entries.filter((entry) => entry.kind === "task_completed" && entry.local_date >= range.start && entry.local_date <= range.end);
@@ -55,5 +55,5 @@ export function useProgressViewModel(period: ProgressPeriod, anchor: string) {
       return { start, end, count };
     });
     return { chart, tasksDone: uniqueCompletedTasks.size, completedGoals, completedMilestones, archivedGoals, overdueTasks, taskStreak, history, periodTaskCount: dailyEntries.length };
-  }, [period, anchor, tasks, goals, milestones]);
+  }, [period, anchor, tasks, goals, milestones, entries]);
 }

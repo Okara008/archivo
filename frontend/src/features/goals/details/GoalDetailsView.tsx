@@ -47,8 +47,14 @@ export default function GoalDetailsView() {
             <GoalPageHeader title="Goal details" right={<Pressable style={styles.editButton} onPress={() => router.push({ pathname: "/goals/[goalId]/edit" as Href, params: { goalId: String(goal.id) } } as Href)}><Text style={styles.editText}>Edit</Text></Pressable>} />
           </View>
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Text style={styles.goalTitle}>{goal.title}</Text>
-            {goal.description ? <Text style={styles.description}>{goal.description}</Text> : null}
+            <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator={false} style={styles.goalTitleScroll}>
+              <Text numberOfLines={1} style={styles.goalTitle}>{goal.title}</Text>
+            </ScrollView>
+            {goal.description ? (
+              <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.descriptionScroll}>
+                <Text style={styles.description}>{goal.description}</Text>
+              </ScrollView>
+            ) : null}
             <Text style={styles.metadata}>{goal.term === "short" ? "Short term" : "Long term"} · {details.categoryName} · {goal.priority[0].toUpperCase() + goal.priority.slice(1)} priority · Due {details.deadlineLabel}</Text>
 
             <View style={styles.progressCard}>
@@ -67,7 +73,9 @@ export default function GoalDetailsView() {
                     {milestone.completed_at !== null ? <Text style={styles.checkmark}>✓</Text> : null}
                   </Pressable>
                   <View style={styles.milestoneCopy}>
-                    <Text style={styles.milestoneTitle}>{milestone.title}</Text>
+                    <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.milestoneTitleScroll}>
+                      <Text style={styles.milestoneTitle}>{milestone.title}</Text>
+                    </ScrollView>
                     <Text style={styles.milestoneMeta}>{milestone.deadlineLabel} · {milestone.taskCount} {milestone.taskCount === 1 ? "task" : "tasks"}</Text>
                   </View>
                   <Pressable style={styles.milestoneEdit} onPress={() => router.push({ pathname: "/goals/[goalId]/milestone/[milestoneId]" as Href, params: { goalId: String(goal.id), milestoneId: String(milestone.id) } } as Href)}><Text style={styles.milestoneEditText}>Edit</Text></Pressable>
@@ -108,8 +116,10 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   stickyHeader: { paddingHorizontal: 20, paddingTop: 8 },
   content: { paddingHorizontal: 20, paddingBottom: 18 },
-  goalTitle: { color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 24, lineHeight: 31 },
-  description: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 20, marginTop: 8 },
+  goalTitleScroll: { flexGrow: 0, marginTop: 3 },
+  goalTitle: { flexShrink: 0, color: "#17132A", fontFamily: "Nunito_700Bold", fontSize: 24, lineHeight: 31 },
+  descriptionScroll: { flexGrow: 0, maxHeight: 100, marginTop: 8, marginBottom: 2 },
+  description: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 20 },
   metadata: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 13, lineHeight: 19, marginTop: 14 },
   progressCard: { padding: 14, marginTop: 16, backgroundColor: "#FFFFFF", borderWidth: 2, borderColor: "#D2C2F8", borderBottomWidth: 6, borderRadius: 23 },
   progressLabels: { flexDirection: "row", justifyContent: "space-between", marginBottom: 9 },
@@ -125,6 +135,7 @@ const styles = StyleSheet.create({
   checkDone: { backgroundColor: "#0D746B", borderColor: "#0D746B" },
   checkmark: { color: "#FFFFFF", fontFamily: "Nunito_700Bold", fontSize: 14, lineHeight: 17 },
   milestoneCopy: { flex: 1, minWidth: 0 },
+  milestoneTitleScroll: { flexGrow: 0, height: 60, maxHeight: 60 },
   milestoneTitle: { color: "#17132A", fontFamily: "Nunito_400Regular", fontSize: 14, lineHeight: 20 },
   milestoneMeta: { color: "#5C5572", fontFamily: "Nunito_400Regular", fontSize: 12, lineHeight: 18, marginTop: 2 },
   milestoneEdit: { minWidth: 48, height: 44, paddingHorizontal: 10, alignItems: "center", justifyContent: "center", backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#D1C3F2", borderRadius: 24 },

@@ -22,7 +22,7 @@ function dashboardContext({ name = '', tasks = [], goals = [], habits = [], even
 
 const rules = [
   ['new_user', (c) => c.empty,
-    (_, c) => `Welcome${c.hi}. Add a task or a goal, or ask the AI for help.`],
+    () => 'Add a task or a goal, or ask the AI for help.'],
   ['overdue_tasks', (c) => c.t.overdue.length > 0 && c.t.overdue,
     (l) => `${plural(l.length, 'overdue task')}. Clear one first.`],
   ['overdue_goal', (c) => c.g.overdue[0],
@@ -56,11 +56,11 @@ const rules = [
   ['no_habits', (c) => c.h.list.length === 0,
     () => 'Try adding a small habit to stay consistent.'],
   ['morning', (c) => c.hour < 12,
-    (_, c) => `Good morning${c.hi}. What matters most today?`],
+    () => 'What matters most today?'],
   ['afternoon', (c) => c.hour < 18,
-    (_, c) => `Good afternoon${c.hi}. Keep the pace.`],
+    () => 'Keep the pace.'],
   ['evening', () => true,
-    (_, c) => `Good evening${c.hi}. Finish one more thing?`],
+    () => 'Finish one more thing?'],
 ];
 
 export const dashboardMessage = (data, now = new Date()) =>
