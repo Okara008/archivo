@@ -2,7 +2,7 @@
 	"user": {
 		"id": 1001,
 		"full_name": "David Okafor",
-		"username": "david_okafor",
+		"phone_number": "",
 		"email": "david.okafor@example.com",
 		"created_at": "2026-09-02T09:15:00+01:00"
 	},

@@ -2,7 +2,7 @@
 	"user": {
 		"id": 1003,
 		"full_name": "",
-		"username": "",
+		"phone_number": "",
 		"email": "",
 		"created_at": "2026-12-31T04:40:00+01:00"
 	},
@@ -20,8 +20,14 @@
 		"event_remind_mins": 30,
 		"habit_remind_time": "08:00:00"
 	},
-	"goal_categories": [],
-	"task_categories": [],
+	"goal_categories": [
+		{ "id": 201, "user_id": 1003, "name": "Personal" },
+		{ "id": 202, "user_id": 1003, "name": "Miscellaneous" }
+	],
+	"task_categories": [
+		{ "id": 301, "user_id": 1003, "name": "Personal" },
+		{ "id": 302, "user_id": 1003, "name": "Miscellaneous" }
+	],
 	"goals": [],
 	"milestones": [],
 	"task_recurrences": [],

@@ -18,13 +18,13 @@ import { resetLocalDataToSeed } from "@/lib/data/queryClient";
 export default function ProfileView() {
 	const { profile, updateProfile } = useSettingsStore();
 	const [name, setName] = useState(profile.full_name);
-	const [username, setUsername] = useState(profile.username);
+	const [phoneNumber, setPhoneNumber] = useState(profile.phone_number);
 	const [email, setEmail] = useState(profile.email);
 	const save = () => {
-		if (!name.trim() || !username.trim() || !email.trim()) return;
+		if (!name.trim() || !phoneNumber.trim() || !email.trim()) return;
 		updateProfile({
 			full_name: name.trim(),
-			username: username.trim(),
+			phone_number: phoneNumber.trim(),
 			email: email.trim(),
 		});
 		Alert.alert("Profile saved", "Your profile details have been updated.");
@@ -47,17 +47,20 @@ export default function ProfileView() {
 						<TextInput
 							value={name}
 							onChangeText={setName}
+							placeholder="Enter your full name"
+							placeholderTextColor="#858585"
 							autoComplete="name"
 							style={styles.input}
 						/>
-						<Text style={[styles.label, styles.gap]}>Username</Text>
+						<Text style={[styles.label, styles.gap]}>Phone number</Text>
 						<TextInput
-							value={username}
-							onChangeText={setUsername}
-							placeholder="Your username"
+							value={phoneNumber}
+							onChangeText={setPhoneNumber}
+							placeholder="Your phone number"
 							placeholderTextColor="#858585"
-							autoCapitalize="none"
-							autoComplete="username"
+							keyboardType="phone-pad"
+							autoComplete="tel"
+							textContentType="telephoneNumber"
 							style={styles.input}
 						/>
 						<Text style={[styles.label, styles.gap]}>
@@ -76,16 +79,12 @@ export default function ProfileView() {
 						<Pressable onPress={save} style={styles.saveButton}>
 							<Text style={styles.saveText}>Save changes</Text>
 						</Pressable>
-						<Text style={styles.hint}>
-							To change your password, use “Forgot password?” on
-							the login screen.
-						</Text>
 						<Pressable
 							onPress={async () => {
 								try {
 									const resetData = await resetLocalDataToSeed();
 									setName(resetData.user.full_name);
-									setUsername(resetData.user.username);
+									setPhoneNumber(resetData.user.phone_number);
 									setEmail(resetData.user.email);
 									Alert.alert("Local data reset", "Data has been restored from currentUser.json.");
 								} catch {
@@ -96,19 +95,6 @@ export default function ProfileView() {
 							<Text>Reset local data</Text>
 						</Pressable>
 					</ScrollView>
-					<View style={styles.footer}>
-						<Pressable
-							onPress={() =>
-								Alert.alert(
-									"Log out",
-									"Authentication is not connected in this front-end build.",
-								)
-							}
-							style={styles.logout}
-						>
-							<Text style={styles.logoutText}>Log out</Text>
-						</Pressable>
-					</View>
 				</View>
 			</SafeAreaView>
 		</MainBackground>
@@ -151,30 +137,6 @@ const styles = StyleSheet.create({
 	},
 	saveText: {
 		color: "#FFFFFF",
-		fontFamily: "Nunito_800ExtraBold",
-		fontSize: 16,
-	},
-	hint: {
-		color: "#5C5572",
-		fontFamily: "Nunito_400Regular",
-		fontSize: 12,
-		lineHeight: 18,
-		marginTop: 12,
-	},
-	footer: { paddingHorizontal: 20, paddingBottom: 5 },
-	logout: {
-		height: 52,
-		alignItems: "center",
-		justifyContent: "center",
-		backgroundColor: "#FFFFFF",
-		borderRadius: 29,
-		borderWidth: 1,
-		borderColor: "#D2CBE3",
-		borderBottomWidth: 4,
-		borderBottomColor: "#32146B",
-	},
-	logoutText: {
-		color: "#5B2FC0",
 		fontFamily: "Nunito_800ExtraBold",
 		fontSize: 16,
 	},

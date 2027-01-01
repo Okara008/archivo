@@ -49,7 +49,6 @@ export function buildDashboardData(currentUser: LocalDatabase) {
   const weeklyTasksCompleted = currentUser.progress_log.filter((entry) => entry.kind === "task_completed" && entry.local_date >= weeklyPeriodStart && entry.local_date <= weeklyPeriodEnd).length;
   const completedTaskDates = new Set(currentUser.progress_log.filter((entry) => entry.kind === "task_completed").map((entry) => entry.local_date));
   return {
-    userName: currentUser.user.full_name.split(" ")[0],
     dateLabel: `${weekdayName(currentDate)}, ${formatDate(currentDate)}`,
     completedHabits: todayHabitLogs.length,
     totalHabits: scheduledHabits.length,

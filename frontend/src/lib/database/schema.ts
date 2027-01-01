@@ -177,6 +177,7 @@ export const notifications = sqliteTable("notifications", {
 export const profile = sqliteTable("profile", {
   id: integer("id").primaryKey().notNull().default(1),
   fullName: text("full_name").notNull().default(""),
+  phoneNumber: text("phone_number").notNull().default(""),
   createdAt: text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
 }, (table) => [check("profile_singleton_id_check", sql`${table.id} = 1`)]);
 

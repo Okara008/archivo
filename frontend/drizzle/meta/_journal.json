@@ -8,6 +8,13 @@
       "when": 1798716886950,
       "tag": "0000_calm_grandmaster",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798737247825,
+      "tag": "0001_loud_microchip",
+      "breakpoints": true
     }
   ]
 }

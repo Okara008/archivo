@@ -1,9 +1,10 @@
 import { getLocalDatabase } from '../data/localDatabase';
+import { truncateText } from './helpers.js';
 
 export async function fetchBannerData() {
   const database = await getLocalDatabase();
   return {
-    name: database.user.full_name.split(' ')[0],
+    name: truncateText(database.user.full_name.split(' ')[0]),
     tasks: database.tasks,
     goals: database.goals.map((goal) => ({
       ...goal,

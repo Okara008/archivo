@@ -1,4 +1,4 @@
-import { dateKey, plural, pickMessage } from './helpers.js';
+import { dateKey, plural, pickMessage, truncateText } from './helpers.js';
 import { taskContext } from './taskMessages.js';
 import { goalContext } from './goalMessages.js';
 import { habitContext } from './habitMessages.js';
@@ -12,9 +12,11 @@ function dashboardContext({ name = '', tasks = [], goals = [], habits = [], even
   const nextEvent = events
     .filter((e) => e.start_date === dateKey(now) && e.start_time.slice(0, 5) >= time)
     .sort((a, b) => a.start_time.localeCompare(b.start_time))[0];
+  const truncatedEvent = nextEvent ? { ...nextEvent, title: truncateText(nextEvent.title) } : null;
+  const userName = truncateText(name);
   return {
-    now, t, g, h, nextEvent,
-    hi: name ? `, ${name}` : '',
+    now, t, g, h, nextEvent: truncatedEvent,
+    hi: userName ? `, ${userName}` : '',
     empty: !tasks.length && !goals.length && !habits.length && !events.length,
     hour: now.getHours(),
   };
@@ -26,14 +28,14 @@ const rules = [
   ['overdue_tasks', (c) => c.t.overdue.length > 0 && c.t.overdue,
     (l) => `${plural(l.length, 'overdue task')}. Clear one first.`],
   ['overdue_goal', (c) => c.g.overdue[0],
-    (x) => `Your goal "${x.title}" needs a new plan.`],
+    (x) => `Your goal "${truncateText(x.title, 30)}" needs a new plan.`],
   ['event_next', (c) => c.nextEvent,
-    (e) => `Next up: "${e.title}" at ${e.start_time.slice(0, 5)}.`],
+    (e) => `Next up: "${truncateText(e.title, 30)}" at ${e.start_time.slice(0, 5)}.`],
   ['tasks_due_today', (c) => c.t.dueToday.length > 0 && c.t.dueToday,
     (l) => `${plural(l.length, 'task')} due today.`],
   ['goal_due_soon',
     (c) => c.g.active.find((x) => !x.late && x.daysLeft !== null && x.daysLeft <= 3),
-    (x) => `"${x.title}" is due soon.`],
+    (x) => `"${truncateText(x.title, 30)}" is due soon.`],
   ['perfect_day',
     (c) => c.t.doneToday.length > 0 && !c.t.open.length && !c.h.due.length,
     (_, c) => `Everything is done${c.hi}. Brilliant day.`],
@@ -48,7 +50,7 @@ const rules = [
   ['momentum', (c) => c.t.doneToday.length >= 3 && c.t.doneToday,
     (l) => `${l.length} tasks done today. Great momentum.`],
   ['goal_almost', (c) => c.g.active.find((x) => x.left === 1 && x.done > 0),
-    (x) => `One milestone left on "${x.title}".`],
+    (x) => `One milestone left on "${truncateText(x.title, 30)}".`],
   ['no_goals', (c) => c.g.live.length === 0,
     () => 'Add a goal to give your tasks a direction.'],
   ['no_tasks', (c) => c.t.open.length === 0,

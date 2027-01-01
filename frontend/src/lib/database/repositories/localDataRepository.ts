@@ -75,12 +75,13 @@ export async function listProgressLog() {
 
 export async function getProfile(): Promise<Profile> {
   const [row] = await database.select().from(profile).where(eq(profile.id, 1)).limit(1);
-  return row ?? { id: 1, fullName: "", createdAt: nowIso() };
+  return row ?? { id: 1, fullName: "", phoneNumber: "", createdAt: nowIso() };
 }
 
-export async function updateProfile(fullName: string): Promise<Profile> {
-  const [row] = await database.insert(profile).values({ id: 1, fullName: fullName.trim() })
-    .onConflictDoUpdate({ target: profile.id, set: { fullName: fullName.trim() } }).returning();
+export async function updateProfile(fullName: string, phoneNumber: string): Promise<Profile> {
+  const values = { fullName: fullName.trim(), phoneNumber: phoneNumber.trim() };
+  const [row] = await database.insert(profile).values({ id: 1, ...values })
+    .onConflictDoUpdate({ target: profile.id, set: values }).returning();
   return row;
 }
 

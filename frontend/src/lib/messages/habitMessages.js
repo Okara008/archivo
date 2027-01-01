@@ -1,4 +1,4 @@
-import { addDays, startOfDay, dateKey, plural, pickMessage } from './helpers.js';
+import { addDays, startOfDay, dateKey, plural, pickMessage, truncateText } from './helpers.js';
 
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
@@ -35,7 +35,8 @@ function streakOf(h, today) {
 export function habitContext(habits, now = new Date()) {
   const today = startOfDay(now);
   const yesterday = addDays(today, -1);
-  const list = habits.map((h) => {
+  const list = habits.map((habit) => {
+    const h = { ...habit, name: truncateText(habit.name) };
     const weekly = h.frequency === 'weekly';
     const done = weekly ? doneThisWeek(h, today) : completedOn(h, today);
     const due = weekly ? !completedOn(h, today) && !done : scheduledOn(h, today) && !done;

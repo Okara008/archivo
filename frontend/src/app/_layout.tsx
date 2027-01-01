@@ -55,7 +55,7 @@ export default function RootLayout() {
   return (
     <PersistQueryClientProvider
       client={queryClient}
-      persistOptions={{ persister: queryPersister, buster: "archievo-local-db-v1", maxAge: 1000 * 60 * 60 * 24 * 30 }}
+      persistOptions={{ persister: queryPersister, buster: "archievo-local-db-v2", maxAge: 1000 * 60 * 60 * 24 * 30 }}
     >
       <Slot />
     </PersistQueryClientProvider>

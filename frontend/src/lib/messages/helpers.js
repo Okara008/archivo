@@ -15,6 +15,13 @@ export const isSameDay = (value, day) =>
 
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+export const truncateText = (value, limit = 24) => {
+  const characters = Array.from(String(value ?? '').trim());
+  return characters.length > limit
+    ? `${characters.slice(0, limit - 1).join('').trimEnd()}…`
+    : characters.join('');
+};
+
 // Rules are [key, match, text]. The first rule whose match is truthy wins.
 export function pickMessage(rules, ctx) {
   for (const [key, match, text] of rules) {

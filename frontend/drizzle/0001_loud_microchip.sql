@@ -1,0 +1,1 @@
+ALTER TABLE `profile` ADD `phone_number` text DEFAULT '' NOT NULL;

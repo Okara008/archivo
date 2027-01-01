@@ -1,7 +1,15 @@
-import { DAY, addDays, startOfDay, isSameDay, plural, pickMessage } from './helpers.js';
+import { DAY, addDays, startOfDay, isSameDay, plural, pickMessage, truncateText } from './helpers.js';
 
 export function goalContext(goals, now = new Date()) {
-  const live = goals.filter((g) => !g.archived_at);
+  const normalized = goals.map((goal) => ({
+    ...goal,
+    title: truncateText(goal.title),
+    milestones: (goal.milestones ?? []).map((milestone) => ({
+      ...milestone,
+      title: truncateText(milestone.title),
+    })),
+  }));
+  const live = normalized.filter((g) => !g.archived_at);
   const active = live
     .filter((g) => !g.completed_at)
     .map((g) => {
@@ -20,7 +28,7 @@ export function goalContext(goals, now = new Date()) {
 
   const weekAgo = addDays(now, -7);
   return {
-    now, all: goals, live, active,
+    now, all: normalized, live, active,
     overdue: active.filter((g) => g.late),
     recentWin: live.find((g) => g.completed_at && new Date(g.completed_at) >= weekAgo),
   };
@@ -39,7 +47,7 @@ const rules = [
   ['many_overdue', (c) => c.overdue.length > 1 && c.overdue,
     (list) => `${list.length} goals are past their deadlines. Review them.`],
   ['one_overdue', (c) => c.overdue[0],
-    (g) => `"${g.title}" is past its deadline. Set a new date?`],
+    (g) => `"${truncateText(g.title)}" is past its deadline. Set a new date?`],
   ['ready_to_complete', find((g) => g.total > 0 && g.left === 0),
     (g) => `All milestones done. Mark "${g.title}" complete.`],
   ['due_today', find((g) => upcoming(g) && g.daysLeft === 0),

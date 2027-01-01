@@ -4,7 +4,7 @@ export type UserRecord = {
   id: UUID;
   auth_user_id: UUID;
   full_name: string;
-  username: string;
+  phone_number: string;
   email: string;
   created_at: string;
 };
