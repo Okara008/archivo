@@ -229,6 +229,7 @@ export default function TaskFormView() {
 							placeholder="What needs doing?"
 							placeholderTextColor="#77747F"
 							style={styles.input}
+							maxLength={50}
 						/>
 
 						<Text style={styles.label}>Description</Text>
@@ -241,6 +242,7 @@ export default function TaskFormView() {
 							scrollEnabled
 							textAlignVertical="top"
 							style={[styles.input, styles.descriptionInput]}
+							maxLength={75}
 						/>
 
 						<View style={styles.twoColumns}>
@@ -465,6 +467,7 @@ export default function TaskFormView() {
 								placeholder="Add a subtask (one level)"
 								placeholderTextColor="#77747F"
 								style={[styles.input, styles.subtaskInput]}
+								maxLength={50}
 							/>
 							<Pressable
 								accessibilityRole="button"

@@ -96,7 +96,7 @@ function QuickAction({ label }: { label: string }) {
 	const href =
 		label === "+ Add Task"
 			? "/tasks/new"
-			: label === "Add Goal"
+			: label === "+ Add Goal"
 				? "/goals/new"
 				: "/assistant";
 	return (
@@ -405,9 +405,17 @@ export default function DashboardView() {
 													</Text>
 												) : null}
 											</View>
-											<Text style={styles.habitName}>
-												{habit.title}
-											</Text>
+											<ScrollView
+												nestedScrollEnabled
+												showsVerticalScrollIndicator={
+													false
+												}
+												style={styles.habitNameScroll}
+											>
+												<Text style={styles.habitName}>
+													{habit.title}
+												</Text>
+											</ScrollView>
 										</Pressable>
 									))}
 								</View>
@@ -718,7 +726,9 @@ const styles = StyleSheet.create({
 		color: "#252137",
 		fontFamily: "Nunito_400Regular",
 		fontSize: 14,
+		lineHeight: 21,
 	},
+	habitNameScroll: { flex: 1, maxHeight: 42 },
 	upcomingItem: { marginBottom: 12 },
 	upcomingTitleScroll: { flexGrow: 0, maxHeight: 84 },
 	upcomingTitle: {

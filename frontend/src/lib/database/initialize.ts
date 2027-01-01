@@ -1,4 +1,4 @@
-import { database } from "./client";
+import { database, sqlite } from "./client";
 import { appSettings, goalCategories, profile, taskCategories } from "./schema";
 
 /** Creates the one-row local profile and settings records on first launch. */
@@ -22,4 +22,26 @@ export async function ensureSingletonRows() {
 			{ id: "default-task-miscellaneous", name: "Miscellaneous" },
 		])
 		.onConflictDoNothing();
+}
+
+export function resetLocalSqliteDatabase() {
+	sqlite.execSync(`
+		PRAGMA foreign_keys = OFF;
+		DELETE FROM notifications;
+		DELETE FROM task_reminders;
+		DELETE FROM tasks;
+		DELETE FROM task_recurrences;
+		DELETE FROM task_categories;
+		DELETE FROM habit_logs;
+		DELETE FROM habits;
+		DELETE FROM milestones;
+		DELETE FROM goals;
+		DELETE FROM goal_categories;
+		DELETE FROM events;
+		DELETE FROM progress_log;
+		DELETE FROM profile;
+		DELETE FROM app_settings;
+		PRAGMA foreign_keys = ON;
+	`);
+	return ensureSingletonRows();
 }

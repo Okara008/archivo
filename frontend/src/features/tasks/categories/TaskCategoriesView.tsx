@@ -118,6 +118,7 @@ export default function TaskCategoriesView() {
 											onChangeText={setEditingName}
 											style={styles.editInput}
 											autoFocus
+											maxLength={20}
 										/>
 									) : (
 										<Text style={styles.categoryName}>
@@ -241,6 +242,7 @@ export default function TaskCategoriesView() {
 								placeholder="Category name"
 								placeholderTextColor="#77747F"
 								style={styles.input}
+								maxLength={20}
 							/>
 							<Pressable
 								style={[

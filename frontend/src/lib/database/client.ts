@@ -4,7 +4,9 @@ import * as schema from "./schema";
 
 if (process.env.EXPO_OS === "web") SQLite.configureWeb({});
 
-const sqlite = SQLite.openDatabaseSync("archievo.db", { enableChangeListener: true });
+export const sqlite = SQLite.openDatabaseSync("archievo.db", {
+	enableChangeListener: true,
+});
 sqlite.execSync("PRAGMA foreign_keys = ON;");
 
 export const database = drizzle(sqlite, { schema });

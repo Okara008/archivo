@@ -106,6 +106,7 @@ export default function HabitFormView() {
 							scrollEnabled
 							textAlignVertical="top"
 							style={[styles.input, styles.nameInput]}
+							maxLength={50}
 						/>
 						<Text style={[styles.label, styles.sectionGap]}>
 							Frequency
@@ -188,6 +189,7 @@ export default function HabitFormView() {
 									placeholder="pages"
 									placeholderTextColor="#858585"
 									style={styles.input}
+									maxLength={15}
 								/>
 							</View>
 						</View>

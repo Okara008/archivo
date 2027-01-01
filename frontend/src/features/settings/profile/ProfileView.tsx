@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { router, type Href } from "expo-router";
 import {
 	Alert,
 	Pressable,
@@ -13,22 +14,71 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import MainBackground from "@/components/MainBackground";
 import SettingsPageHeader from "../components/SettingsPageHeader";
 import { useSettingsStore } from "../store/SettingsStoreProvider";
-import { resetLocalDataToSeed } from "@/lib/data/queryClient";
+import { resetAllAppData } from "@/lib/data/queryClient";
 
 export default function ProfileView() {
 	const { profile, updateProfile } = useSettingsStore();
 	const [name, setName] = useState(profile.full_name);
 	const [phoneNumber, setPhoneNumber] = useState(profile.phone_number);
 	const [email, setEmail] = useState(profile.email);
-	const save = () => {
-		if (!name.trim() || !phoneNumber.trim() || !email.trim()) return;
-		updateProfile({
-			full_name: name.trim(),
-			phone_number: phoneNumber.trim(),
-			email: email.trim(),
-		});
-		Alert.alert("Profile saved", "Your profile details have been updated.");
+
+	useEffect(() => {
+		setName(profile.full_name);
+		setPhoneNumber(profile.phone_number);
+		setEmail(profile.email);
+	}, [profile]);
+
+	const save = async () => {
+		if (!name.trim() || !phoneNumber.trim() || !email.trim()) {
+			Alert.alert(
+				"Required fields",
+				"Enter your name, phone number, and email address.",
+			);
+			return;
+		}
+		try {
+			await updateProfile({
+				full_name: name.trim(),
+				phone_number: phoneNumber.trim(),
+				email: email.trim(),
+			});
+			Alert.alert(
+				"Profile saved",
+				"Your profile details have been updated.",
+			);
+		} catch {
+			Alert.alert(
+				"Save failed",
+				"Your profile could not be saved. Please try again.",
+			);
+		}
 	};
+
+	const confirmReset = () => {
+		Alert.alert(
+			"Reset app data?",
+			"This will permanently clear your profile, settings, tasks, goals, habits, events, notifications, categories, and progress. This can't be undone.",
+			[
+				{ text: "Cancel", style: "cancel" },
+				{
+					text: "Reset",
+					style: "destructive",
+					onPress: async () => {
+						try {
+							await resetAllAppData();
+							router.replace("/dashboard" as Href);
+						} catch {
+							Alert.alert(
+								"Reset failed",
+								"The app data could not be reset. Please try again.",
+							);
+						}
+					},
+				},
+			],
+		);
+	};
+
 	return (
 		<MainBackground>
 			<StatusBar barStyle="dark-content" />
@@ -51,8 +101,11 @@ export default function ProfileView() {
 							placeholderTextColor="#858585"
 							autoComplete="name"
 							style={styles.input}
+							maxLength={15}
 						/>
-						<Text style={[styles.label, styles.gap]}>Phone number</Text>
+						<Text style={[styles.label, styles.gap]}>
+							Phone number
+						</Text>
 						<TextInput
 							value={phoneNumber}
 							onChangeText={setPhoneNumber}
@@ -80,19 +133,14 @@ export default function ProfileView() {
 							<Text style={styles.saveText}>Save changes</Text>
 						</Pressable>
 						<Pressable
-							onPress={async () => {
-								try {
-									const resetData = await resetLocalDataToSeed();
-									setName(resetData.user.full_name);
-									setPhoneNumber(resetData.user.phone_number);
-									setEmail(resetData.user.email);
-									Alert.alert("Local data reset", "Data has been restored from currentUser.json.");
-								} catch {
-									Alert.alert("Reset failed", "The local data could not be reset. Please try again.");
-								}
-							}}
+							accessibilityRole="button"
+							accessibilityLabel="Reset app data"
+							onPress={confirmReset}
+							style={styles.resetButton}
 						>
-							<Text>Reset local data</Text>
+							<Text style={styles.resetButtonText}>
+								Reset app data
+							</Text>
 						</Pressable>
 					</ScrollView>
 				</View>
@@ -136,6 +184,19 @@ const styles = StyleSheet.create({
 		borderBottomColor: "#32146B",
 	},
 	saveText: {
+		color: "#FFFFFF",
+		fontFamily: "Nunito_800ExtraBold",
+		fontSize: 16,
+	},
+	resetButton: {
+		minHeight: 54,
+		alignItems: "center",
+		justifyContent: "center",
+		marginTop: 12,
+		backgroundColor: "#ED3B3A",
+		borderRadius: 30,
+	},
+	resetButtonText: {
 		color: "#FFFFFF",
 		fontFamily: "Nunito_800ExtraBold",
 		fontSize: 16,

@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
 		lineHeight: 33,
 	},
 	descriptionScroll: {
-		flexGrow: 0,
+		flexGrow: 1,
 		maxHeight: 105,
 		marginTop: 12,
 		marginBottom: 16,
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
 	},
 	checkDone: { backgroundColor: "#B83218", borderColor: "#B83218" },
 	checkMark: { color: "#FFFFFF", fontFamily: "Nunito_700Bold", fontSize: 13 },
-	subtaskTitleScroll: { flex: 1, flexGrow: 0, maxHeight: 100 },
+	subtaskTitleScroll: { flex: 1, flexGrow: 1, maxHeight: 100 },
 	subtaskName: {
 		minHeight: 20,
 		color: "#17132A",

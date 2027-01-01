@@ -58,7 +58,6 @@ function ItemIcon({
 				<>
 					<Rect x="3" y="3" width="7" height="7" rx="1.5" />
 					<Rect x="14" y="3" width="7" height="7" rx="1.5" />
-					<Rect x="3" y="14" width="7" height="7" rx="1.5" />
 					<Circle cx="17.5" cy="17.5" r="3.5" />
 				</>
 			)}

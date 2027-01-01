@@ -170,6 +170,7 @@ export default function GoalFormView() {
 							placeholder="What do you want to achieve?"
 							placeholderTextColor="#77747F"
 							style={styles.input}
+							maxLength={50}
 						/>
 
 						<Text style={styles.label}>Description</Text>
@@ -182,6 +183,7 @@ export default function GoalFormView() {
 							scrollEnabled
 							textAlignVertical="top"
 							style={[styles.input, styles.descriptionInput]}
+							maxLength={75}
 						/>
 
 						<Text style={styles.label}>Type</Text>

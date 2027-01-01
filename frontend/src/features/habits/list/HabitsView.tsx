@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
 		fontSize: 16,
 		lineHeight: 22,
 	},
-	habitNameScroll: { flex: 1, flexGrow: 0, maxHeight: 44 },
+	habitNameScroll: { flex: 1, flexGrow: 1, maxHeight: 44 },
 	percentage: {
 		color: "#17132A",
 		fontFamily: "Nunito_400Regular",
